@@ -5,8 +5,8 @@ const {
   getById,
   empUpdate,
   empDelete,
-  Register,
-  Login,
+  empRegister,
+  empLogin,
   dashboard,
 } = require("../../controllers/employees/employees.controller");
 const authMiddleware = require("../../utils/auth.middleware");
@@ -18,8 +18,8 @@ empRouter.get("/getAll", empGetAll);
 empRouter.get("/getById/:id", getById);
 empRouter.put("/update/:empname", empUpdate);
 empRouter.delete("/delete/:name", empDelete);
-empRouter.post("/register", Register);
-empRouter.post("/login", Login);
+empRouter.post("/register", empRegister);
+empRouter.post("/login", empLogin);
 empRouter.get("/dashboard", authMiddleware, dashboard);
 
 module.exports = { empRouter };

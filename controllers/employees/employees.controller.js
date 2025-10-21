@@ -93,7 +93,7 @@ const empDelete = async (req, res) => {
   }
 };
 
-const Register = async (req, res) => {
+const empRegister = async (req, res) => {
   const { name, age, email, password } = req.body;
   const hashedPassword = await bcrypt.hash(password, 10);
   const emp = await employees.create({
@@ -143,7 +143,7 @@ const Register = async (req, res) => {
 //   }
 // };
 
-const Login = async (req, res) => {
+const empLogin = async (req, res) => {
   const { email, password } = req.body;
   const emp = await employees.findOne({ email: email });
   const isPasswordMatch = await bcrypt.compare(password, emp.password);
@@ -161,6 +161,10 @@ const Login = async (req, res) => {
       message: "login successfully",
       data: emp,
       token: token,
+    });
+  } else {
+    res.json({
+      message: "please checkout your credentials",
     });
   }
 };
@@ -186,7 +190,7 @@ module.exports = {
   getById,
   empUpdate,
   empDelete,
-  Register,
-  Login,
+  empRegister,
+  empLogin,
   dashboard,
 };
